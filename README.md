@@ -1,6 +1,6 @@
 # printer-skill · 让 AI 一句话就能打印
 
-<p><img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4"> <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518-339933"> <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen"> <img alt="license" src="https://img.shields.io/badge/license-MIT-blue"> <img alt="version" src="https://img.shields.io/badge/version-1.4.0-2ea043"> <img alt="stars" src="https://img.shields.io/github/stars/xc2228-create/ai-printer-skill?style=flat"> <img alt="downloads" src="https://img.shields.io/github/downloads/xc2228-create/ai-printer-skill/total"> <img alt="mcp" src="https://img.shields.io/badge/MCP-stdio-8A2BE2"></p>
+<p><img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4"> <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518-339933"> <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen"> <img alt="license" src="https://img.shields.io/badge/license-MIT-blue"> <img alt="version" src="https://img.shields.io/badge/version-1.4.0-2ea043"> <img alt="npm" src="https://img.shields.io/npm/v/ai-printer-skill?style=flat&label=npm"> <img alt="stars" src="https://img.shields.io/github/stars/xc2228-create/ai-printer-skill?style=flat"> <img alt="downloads" src="https://img.shields.io/github/downloads/xc2228-create/ai-printer-skill/total"> <img alt="mcp" src="https://img.shields.io/badge/MCP-stdio-8A2BE2"></p>
 
 **Windows 上的 AI 打印接口。** 用户说「把桌面那个报价单打出来」，AI 执行一条命令，打印机直接出纸——
 不弹打印对话框、不让 AI 反复试参数、不隐式使用系统默认打印机。支持 文件 / 一段文字 / 网页 / 图片 / PDF / Word / Excel。
@@ -425,6 +425,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath -Ds
 ---
 
 ## 安装
+
+### npm 安装（一行命令，推荐）
+
+```powershell
+# 全局命令 printer（Windows 10/11 + Node ≥ 18）
+npm i -g ai-printer-skill
+printer printers
+
+# 不想全局安装：直接用 npx
+npx ai-printer-skill printers
+npx ai-printer-skill "C:\Users\me\Desktop\报价单.docx" --printer "你的打印机名"
+```
+
+npm 包：<https://www.npmjs.com/package/ai-printer-skill>  ·  MCP 服务：`npx -p ai-printer-skill printer-mcp`
+
+---
+
 
 ### 一行命令安装（推荐）
 
