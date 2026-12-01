@@ -1,0 +1,68 @@
+{
+  "name": "ai-printer-skill",
+  "version": "1.4.0",
+  "description": "AI 一句话打印：Windows 命令行 + MCP 服务（文本/网页/图片/PDF/Word/Excel，自动一页适配、去重防重打）。Windows printing CLI & MCP server for AI agents.",
+  "type": "module",
+  "bin": {
+    "printer": "src/print-cli.mjs",
+    "ai-printer-skill": "src/print-cli.mjs",
+    "printer-mcp": "mcp/printer-mcp.mjs"
+  },
+  "files": [
+    "src/",
+    "mcp/",
+    "shim/",
+    "docs/",
+    "install.ps1",
+    "install.cmd",
+    "ai-install.ps1",
+    "uninstall.ps1",
+    "config.example.json",
+    "SKILL.md",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "win32"
+  ],
+  "keywords": [
+    "printer",
+    "printing",
+    "windows",
+    "mcp",
+    "mcp-server",
+    "ai",
+    "agent",
+    "llm",
+    "cli",
+    "pdf",
+    "docx",
+    "xlsx",
+    "automation",
+    "zero-dependency",
+    "skill"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xc2228-create/ai-printer-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xc2228-create/ai-printer-skill/issues"
+  },
+  "homepage": "https://github.com/xc2228-create/ai-printer-skill#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "test:mcp": "node test/mcp-smoke.mjs",
+    "prepublishOnly": "node test/run-tests.mjs && node test/mcp-smoke.mjs"
+  }
+}

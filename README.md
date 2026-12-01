@@ -1,37 +1,45 @@
-# printer-skill · 让 AI 助手一句话就能打印
+# printer-skill · 让 AI 一句话就能打印
 
-> **一句话说明**：这是一个 Windows 命令行工具 + MCP 服务，让 AI 助手（Claude、Cursor、DSH、WorkBuddy、任何能执行命令的 agent）
-> 用**一条命令**完成打印——文件、一段文字、网页、图片、PDF、Word、Excel 都行。
-> 不弹窗、不点鼠标、不经过打印预览、不依赖系统默认打印机。
+<p><img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4"> <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518-339933"> <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen"> <img alt="license" src="https://img.shields.io/badge/license-MIT-blue"> <img alt="version" src="https://img.shields.io/badge/version-1.4.0-2ea043"> <img alt="stars" src="https://img.shields.io/github/stars/xc2228-create/ai-printer-skill?style=flat"> <img alt="downloads" src="https://img.shields.io/github/downloads/xc2228-create/ai-printer-skill/total"> <img alt="mcp" src="https://img.shields.io/badge/MCP-stdio-8A2BE2"></p>
 
-<p>
-  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4">
-  <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518-339933">
-  <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen">
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-blue">
-  <img alt="stars" src="https://img.shields.io/github/stars/xc2228-create/ai-printer-skill?style=flat">
-  <img alt="downloads" src="https://img.shields.io/github/downloads/xc2228-create/ai-printer-skill/total">
-  <img alt="issues" src="https://img.shields.io/github/issues/xc2228-create/ai-printer-skill">
-</p>
+**Windows 上的 AI 打印接口。** 用户说「把桌面那个报价单打出来」，AI 执行一条命令，打印机直接出纸——
+不弹打印对话框、不让 AI 反复试参数、不隐式使用系统默认打印机。支持 文件 / 一段文字 / 网页 / 图片 / PDF / Word / Excel。
+
+```cmd
+printer "C:\Users\me\Desktop\报价单.docx" --printer "你的打印机名"
+:: OK 2p 2.4s -> 你的打印机名          ← 一行结果 + 标准退出码 0，AI 能自己判断成败
+```
+
+**安装**（Windows 10/11 + Node ≥ 18，不需要管理员权限）：一行命令装好并自检；或到 [Releases](https://github.com/xc2228-create/ai-printer-skill/releases/latest) 下载 zip，双击解压目录里的 `install.cmd`。
+
+```powershell
+$z = "$env:TEMP\p.zip"; irm https://github.com/xc2228-create/ai-printer-skill/archive/refs/heads/main.zip -OutFile $z
+Expand-Archive $z "$env:TEMP\p" -Force; & "$env:TEMP\p\ai-printer-skill-main\ai-install.ps1" -Source "$env:TEMP\p\ai-printer-skill-main"
+```
+
+![终端演示：一句命令 → 出纸](docs/demo.svg)
 
 ---
 
 ## 目录
 
 - [这是什么](#这是什么)
-- [30 秒上手](#30-秒上手)
+- [30 秒上手](#30-秒上手) · [快速开始（docs/quickstart.md）](docs/quickstart.md)
 - [为什么需要它](#为什么需要它)
 - [功能一览](#功能一览)
 - [使用说明](#使用说明)
-- [给 AI 接入的三种方式](#给-ai-接入的三种方式)
+- [给 AI 接入的三种方式](#给-ai-接入的三种方式) · [四份 MCP 配置片段（docs/mcp-setup.md）](docs/mcp-setup.md)
+- [MCP 生态](#mcp-生态)
 - [安全设计](#安全设计)
 - [安装](#安装)
 - [环境要求](#环境要求)
 - [性能实测](#性能实测)
-- [常见问题](#常见问题)
+- [常见问题](#常见问题) · [完整 FAQ（docs/faq.md）](docs/faq.md)
 - [项目结构](#项目结构)
 - [开发与测试](#开发与测试)
+- [用户反馈与评价](#用户反馈与评价)
 - [关键词](#关键词)
+- [English](README.en.md)
 - [License](#license)
 
 ---
@@ -69,7 +77,7 @@ AI：（执行一条命令）OK 2p 2.4s -> 你的打印机名
 
 ```powershell
 # 1. 装（不需要管理员权限）
-git clone https://github.com/<owner>/ai-printer-skill.git
+git clone https://github.com/xc2228-create/ai-printer-skill.git
 cd ai-printer-skill
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath
 
@@ -87,6 +95,9 @@ printer "README.md" --printer "Microsoft Print to PDF"
 ```cmd
 printer "C:\Users\me\Desktop\报价单.txt" --printer "<你的打印机名>"
 ```
+
+> 更细的步骤（含白名单配置、三条验证、第一次出纸）见 [docs/quickstart.md](docs/quickstart.md)。
+> 装完先打 `--dry-run` 或 `Microsoft Print to PDF`，确认路径通了再打真机，不耗纸。
 
 ---
 
@@ -354,6 +365,8 @@ Claude Desktop / Cursor 之类的配置示例：
 powershell -NoProfile -ExecutionPolicy Bypass -File .\mcp\register-mcp.ps1 -Agent all
 ```
 
+四份可直接抄的宿主配置片段（Claude Desktop / Cursor / DSH / WorkBuddy）见 [docs/mcp-setup.md](docs/mcp-setup.md)。
+
 ### 方式 C：技能文件
 
 `SKILL.md` 是给"支持技能目录"的宿主用的（DSH、WorkBuddy、Claude Skills 等）。
@@ -366,6 +379,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath -Ds
 ```
 
 ---
+
+## MCP 生态
+
+> **状态：占位（尚未提交登记）**。下面这些是 MCP 用户找服务的入口，本项目计划提交；登记完成后逐项改成已登记链接。
+
+| 渠道 | 类型 | 状态 |
+|---|---|---|
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | 官方参考实现清单 | 计划提交（PR） |
+| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | 社区清单 | 计划提交 |
+| [wong2/awesome-mcp-servers](https://github.com/wong2/awesome-mcp-servers) | 社区清单 | 计划提交 |
+| [mcp.so](https://mcp.so/) | 目录站 | 计划提交 |
+| [Smithery](https://smithery.ai/) | 托管 / 目录 | 计划提交 |
+| [Glama](https://glama.ai/mcp/servers) | 目录站 | 计划提交 |
+
+现状：**MCP 服务已经在仓库里，不需要等任何目录站登记**——`mcp/printer-mcp.mjs`（stdio、零依赖、5 个工具），
+配置见 [docs/mcp-setup.md](docs/mcp-setup.md)。登记进度会更新在本节；如果你在某个目录里看到它，欢迎提 issue 补链接。
 
 ## 安全设计
 
@@ -397,10 +426,33 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath -Ds
 
 ## 安装
 
+### 一行命令安装（推荐）
+
+不需要 git，先取最新源码包、解压，再跑包内的 AI 一键安装器（它自己会安装 → 验证 → 输出 `RESULT-JSON`）：
+
+```powershell
+# 1) 下载最新源码包（GitHub archive，不需要 git）
+$z = "$env:TEMP\ai-printer-skill.zip"
+irm https://github.com/xc2228-create/ai-printer-skill/archive/refs/heads/main.zip -OutFile $z
+
+# 2) 解压
+Expand-Archive $z "$env:TEMP\ai-printer-skill" -Force
+
+# 3) 安装 + 自检（只想装文件不改 PATH：加 -NoPath）
+& "$env:TEMP\ai-printer-skill\ai-printer-skill-main\ai-install.ps1" -Source "$env:TEMP\ai-printer-skill\ai-printer-skill-main"
+```
+
+装完**新开一个 cmd 窗口**（PATH 要重新加载），`where printer` 指向 `...\.ai-skills\printer\shim\printer.cmd` 即成功。
+想同时接入 DSH / WorkBuddy，见下面的[同步安装到 AI 宿主](#同步安装到-ai-宿主)。
+
+> **为什么不写 `irm .../install.ps1 | iex`？** `install.ps1` 只是安装器，它需要同目录的 `src\`、`shim\`、`SKILL.md`、
+> `config.example.json` 等文件；单独下载一个脚本无法完成安装。所以这里先取整包，再调用包内会自己解压+安装+验证的
+> `ai-install.ps1`（结束时输出 `RESULT-JSON`，`"ok": true` 即为通过）。如果 github.com 不可达，用下面的 Release 包或 `git clone`。
+
 ### 方式零：直接下载安装包（不装 git）
 
-到 [Releases](https://github.com/xc2228-create/ai-printer-skill/releases) 下载 `ai-printer-skill-*.zip`，
-解压后双击 `install.cmd`，或把解压目录里的 `安装提示词.md` 丢给 AI。
+到 [最新 Release](https://github.com/xc2228-create/ai-printer-skill/releases/latest) 下载 `ai-printer-skill-*.zip`，解压后双击 `install.cmd`；
+也可以把解压目录里的 `安装提示词.md`（`docs/install-prompt.md`）丢给 AI，让它自己装。
 
 > 每个 Release 资产都带下载计数，方便看有多少人在用。
 
@@ -415,7 +467,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath -Ds
 ### 方式二：手动装
 
 ```powershell
-git clone https://github.com/<owner>/ai-printer-skill.git
+git clone https://github.com/xc2228-create/ai-printer-skill.git
 cd ai-printer-skill
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath
 ```
@@ -438,9 +490,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -NoPath
 & "$env:USERPROFILE\.ai-skills\printer\shim\printer.cmd" printers
 ```
 
-### 同步安装到 AI 宿主（DSH / WorkBuddy）
+### 同步安装到 AI 宿主
 
-装 CLI 只是第一步；要让宿主「知道有这个技能」，还要把**技能说明**和（可选的）**插件/MCP** 注册进去。
+装 CLI 只是第一步；要让 DSH / WorkBuddy「知道有这个技能」，还要把**技能说明**和（可选的）**插件/MCP** 注册进去。
 安装器把这两件事一起做了：
 
 | 宿主 | 命令 | 装什么 |
@@ -512,6 +564,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.ai-skills
 
 ## 常见问题
 
+> 下面是高频问答。更完整的排障（安装/PATH、退出码、Python/Office 缺失、MCP 接入、日志与隐私）见 [docs/faq.md](docs/faq.md)。
+
 **Q：`printer` 提示"不是内部或外部命令"？**
 PATH 改动对已打开的窗口不生效，**新开一个 cmd 窗口**再试。
 
@@ -558,6 +612,10 @@ printer-skill/
 ├─ plugin/@local/printer/    DSH 原生插件（可选）
 ├─ docs/install-prompt.md    给 AI 读的安装说明
 ├─ docs/test-checklist.md    50 条测试清单
+├─ docs/quickstart.md        5 分钟快速开始（安装→验证→第一张纸）
+├─ docs/faq.md               完整 FAQ 与排障
+├─ docs/mcp-setup.md         Claude Desktop / Cursor / DSH / WorkBuddy 四份 MCP 配置
+├─ docs/demo.svg             首屏终端演示（纯手写 SVG，无外链）
 ├─ install.ps1 / install.cmd 安装器（双击版和参数版）
 ├─ ai-install.ps1            一键安装 + 自检 + JSON 结果
 ├─ uninstall.ps1             卸载（只改名不删除）
@@ -604,7 +662,7 @@ CI 见 [.github/workflows/ci.yml](.github/workflows/ci.yml)：node 语法、Powe
 
 ```text
 满意度：5 / 4 / 3 / 2 / 1
-版本：print-cli 1.3.1
+版本：print-cli 1.4.0
 我用它做什么：让 AI 帮我打日报 / 批量打发票 / 打练习卷
 最顺手的地方：
 最想改的地方：
@@ -633,19 +691,19 @@ CI 见 [.github/workflows/ci.yml](.github/workflows/ci.yml)：node 语法、Powe
 
 ## English
 
-`printer-skill` is a Windows printing CLI **and** MCP server for AI agents.
-One command prints files, raw text, URLs, images, PDF, DOCX and XLSX — no dialogs, no print preview, no implicit default printer.
+English README: **[README.en.md](README.en.md)** — same content, keywords tuned for MCP / agent users.
+
+`printer-skill` is a Windows printing CLI **and** MCP server for AI agents. One command prints files, raw text, URLs,
+images, PDF, DOCX and XLSX — no dialogs, no print preview, no implicit default printer.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -AddToPath
+printer printers
 printer "README.md" --printer "Microsoft Print to PDF" --dry-run
 printer text "hello world" --printer "Microsoft Print to PDF"
 ```
 
-Features: fit-to-N-pages auto shrinking, batch inputs, 60s duplicate guard, printer allow-list, executable refusal, standard exit codes, zero runtime dependencies.
-Requires Windows 10/11 + Node ≥ 18; Python (pymupdf) and Microsoft Office are optional.
-
----
+Zero runtime dependencies; Windows 10/11 + Node ≥ 18 required; Python (pymupdf) and Microsoft Office are optional.
+MCP config snippets: [docs/mcp-setup.md](docs/mcp-setup.md).
 
 ## License
 

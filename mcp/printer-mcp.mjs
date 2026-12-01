@@ -180,7 +180,7 @@ process.stdin.on('data', async (chunk) => {
         reply(msg.id, {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'printer-mcp', version: '1.3.1' },
+          serverInfo: { name: 'printer-mcp', version: '1.4.0' },
         });
       } else if (msg.method === 'notifications/initialized' || msg.method === 'initialized') {
         // 无需回应

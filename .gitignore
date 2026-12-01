@@ -17,3 +17,7 @@ Thumbs.db
 
 # 依赖（本项目零依赖，不需要 node_modules）
 node_modules/
+
+# 本地工作文档（含真机信息，不提交）
+_项目回忆.md
+reports/
