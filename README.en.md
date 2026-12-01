@@ -1,6 +1,6 @@
 # printer-skill · Let your AI print in one command
 
-<p><img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4"> <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518-339933"> <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen"> <img alt="license" src="https://img.shields.io/badge/license-MIT-blue"> <img alt="version" src="https://img.shields.io/badge/version-1.4.0-2ea043"> <img alt="stars" src="https://img.shields.io/github/stars/xc2228-create/ai-printer-skill?style=flat"> <img alt="downloads" src="https://img.shields.io/github/downloads/xc2228-create/ai-printer-skill/total"> <img alt="mcp" src="https://img.shields.io/badge/MCP-stdio-8A2BE2"></p>
+<p><img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4"> <img alt="node" src="https://img.shields.io/badge/node-%E2%89%A518-339933"> <img alt="deps" src="https://img.shields.io/badge/runtime%20deps-0-brightgreen"> <img alt="license" src="https://img.shields.io/badge/license-MIT-blue"> <img alt="version" src="https://img.shields.io/badge/version-1.4.0-2ea043"> <img alt="npm" src="https://img.shields.io/npm/v/ai-printer-skill?style=flat&label=npm"> <img alt="stars" src="https://img.shields.io/github/stars/xc2228-create/ai-printer-skill?style=flat"> <img alt="downloads" src="https://img.shields.io/github/downloads/xc2228-create/ai-printer-skill/total"> <img alt="mcp" src="https://img.shields.io/badge/MCP-stdio-8A2BE2"></p>
 
 **A printing interface for AI agents on Windows.** Say "print this", the agent runs one command, paper comes out —
 no print dialog, no parameter guessing, no implicit system default printer. Files, raw text, URLs, images, PDF, DOCX, XLSX.
@@ -255,6 +255,22 @@ Printing costs paper, makes noise and cannot be undone, so defaults are conserva
 ---
 
 ## Install
+
+### Install from npm (recommended)
+
+```powershell
+npm i -g ai-printer-skill
+printer printers
+
+# Or run without installing
+npx ai-printer-skill printers
+npx ai-printer-skill "C:\Users\me\Desktop\quote.docx" --printer "Your Printer"
+```
+
+npm package: <https://www.npmjs.com/package/ai-printer-skill> · MCP server: `npx -p ai-printer-skill printer-mcp`
+
+---
+
 
 ### One command (recommended)
 
